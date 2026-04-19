@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KulKul.id - Aspirasi Pemuda Bali</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-bell"></i>
+                <h1>KulKul.id</h1>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Beranda</a>
+                <a href="#kalender" class="nav-link">Kalender</a>
+                <a href="#aspirasi" class="nav-link">Aspirasi</a>
+                <a href="#peta" class="nav-link">Peta</a>
+                <a href="#arsip" class="nav-link">Arsip</a>
+                <a href="#bantuan" class="nav-link">Bantuan</a>
+                <button id="loginBtn" class="login-btn">
+                    <i class="fas fa-user"></i> Masuk
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <div class="tab">
+                <button class="tablinks active" onclick="openTab(event, 'daftar')">Daftar</button>
+                <button class="tablinks" onclick="openTab(event, 'masuk')">Masuk</button>
+            </div>
+            
+            <!-- Tab Daftar -->
+            <div id="daftar" class="tabcontent">
+                <h2>Daftar Pemuda</h2>
+                <form id="daftarForm">
+                    <div class="form-group">
+                        <label>Nama Lengkap</label>
+                        <input type="text" id="nama" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="tel" id="whatsapp" placeholder="08xxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Email</label>
+                        <input type="email" id="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Desa Asal</label>
+                        <select id="desa" required>
+                            <option value="">Pilih Desa</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">Daftar Sekarang</button>
+                </form>
+            </div>
+
+            <!-- Tab Masuk -->
+            <div id="masuk" class="tabcontent">
+                <h2>Masuk</h2>
+                <form id="masukForm">
+                    <div class="form-group">
+                        <label>Nomor WhatsApp</label>
+                        <input type="tel" id="whatsappMasuk" placeholder="08xxxxxxxxx" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Masuk</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Suarakan Aspirasi Pemuda Bali</h1>
+                    <p>Platform digital untuk menyampaikan aspirasi pembangunan desa melalui Musrenbang dan rapat adat</p>
+                    <button class="btn-primary btn-large" onclick="document.getElementById('loginModal').style.display='block'">
+                        Mulai Daftar
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Kalender Section -->
+        <section id="kalender" class="kalender">
+            <div class="container">
+                <h2><i class="fas fa-calendar-alt"></i> Kalender Kegiatan Desa</h2>
+                <div id="calendar"></div>
+            </div>
+        </section>
+
+        <!-- Aspirasi Section -->
+        <section id="aspirasi" class="aspirasi">
+            <div class="container">
+                <h2><i class="fas fa-lightbulb"></i> Ruang Aspirasi Digital</h2>
+                <div class="aspirasi-form" id="aspirasiFormContainer">
+                    <h3>Tulis Aspirasi Anda</h3>
+                    <form id="aspirasiForm">
+                        <textarea id="isiAspirasi" placeholder="Tuliskan pendapat, usulan, kritik, atau gagasan Anda..." required></textarea>
+                        <button type="submit" class="btn-primary">Kirim Aspirasi</button>
+                    </form>
+                </div>
+                <div class="aspirasi-list" id="aspirasiList">
+                    <h3>Aspirasi Terbaru</h3>
+                    <div class="loading">Memuat aspirasi...</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Peta Section -->
+        <section id="peta" class="peta">
+            <div class="container">
+                <h2><i class="fas fa-map"></i> Peta Partisipasi Pemuda</h2>
+                <div id="petaContainer">
+                    <div class="loading-map">Memuat peta...</div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- User Dashboard (Hidden) -->
+    <div id="userDashboard" class="dashboard hidden">
+        <div class="container">
+            <div class="dashboard-header">
+                <h2>Selamat datang, <span id="userName"></span>!</h2>
+                <button id="logoutBtn" class="btn-secondary">Keluar</button>
+            </div>
+            <div class="dashboard-content">
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3 id="totalAspirasi">0</h3>
+                        <p>Aspirasi Anda</p>
+                    </div>
+                    <div class="stat-card">
+                        <h3 id="notifCount">0</h3>
+                        <p>Notifikasi</p>
+                    </div>
+                </div>
+                <div class="my-aspirasi">
+                    <h3>Aspirasi Saya</h3>
+                    <div id="myAspirasiList"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 KulKul.id - Platform Aspirasi Pemuda Bali</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.8/index.global.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/ai-categorization.js"></script>
+    <script src="js/map.js"></script>
+</body>
+</html>
